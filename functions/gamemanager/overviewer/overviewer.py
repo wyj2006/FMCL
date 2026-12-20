@@ -9,6 +9,7 @@ from qfluentwidgets import FluentIcon, PushButton, SettingCard
 from fmcllib import show_qerrormessage
 from fmcllib.function import Function
 from fmcllib.game import Instance
+from fmcllib.utils import open_in_file_manager
 
 from .icon_selector import IconSelector
 from .ui_overviewer import Ui_Overviewer
@@ -91,11 +92,7 @@ class Overviewer(QWidget, Ui_Overviewer):
             if not name:
                 continue
             open_button = PushButton(self.tr("打开"))
-            open_button.clicked.connect(
-                lambda _, path=path: subprocess.run(
-                    ["start", "explorer", f"/select,{path}"], shell=True
-                )
-            )
+            open_button.clicked.connect(lambda _, path=path: open_in_file_manager(path))
             self.browser.addGroup(
                 FluentIcon.FOLDER.icon(),
                 name,

@@ -1,5 +1,9 @@
 import json
+import os
+import subprocess
+import sys
 import threading
+from pathlib import Path
 from typing import Optional, TypedDict
 
 from result import Err, Ok, Result
@@ -56,3 +60,31 @@ def restart() -> Result[None, str]:
     if "error_msg" in result:
         return Err(result["error_msg"])
     return Ok(None)
+
+
+def open_in_file_manager(path: str):
+    path = os.path.abspath(path)
+    if sys.platform.startswith("win"):
+        subprocess.Popen(["explorer", f"/select,{path}"])
+    elif sys.platform == "darwin":
+        subprocess.run(["open", "-R", path], check=True)
+    else:
+        uri = Path(path).as_uri()
+        try:
+            subprocess.run(
+                [
+                    "dbus-send",
+                    "--session",
+                    "--print-reply",
+                    "--dest=org.freedesktop.FileManager1",
+                    "/org/freedesktop/FileManager1",
+                    "org.freedesktop.FileManager1.ShowItems",
+                    f"array:string:{uri}",
+                    "string:",
+                ],
+                check=True,
+                capture_output=True,
+                timeout=10,
+            )
+        except (OSError, subprocess.SubprocessError):
+            subprocess.run(["xdg-open", os.path.dirname(path)], check=True)

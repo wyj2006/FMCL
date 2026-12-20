@@ -19,6 +19,7 @@ from qfluentwidgets import FluentIcon, SettingCard, TransparentToolButton
 
 from fmcllib import show_qerrormessage
 from fmcllib.game import Instance, Mod
+from fmcllib.utils import open_in_file_manager
 
 from .ui_mod_info import Ui_ModInfo
 from .ui_mod_manager import Ui_ModManager
@@ -73,13 +74,7 @@ class ModViewer(SettingCard):
 
     def open_folder(self):
         try:
-            if sys.platform.startswith("win"):
-                subprocess.run(
-                    ["start", "explorer", f"/select,{self.mod.path}"], shell=True
-                )
-            else:
-                # TODO 跨平台(以及其它地方)
-                raise Exception(self.tr("暂不支持该系统"))
+            open_in_file_manager(self.mod.path)
         except:
             show_qerrormessage(self.tr("无法打开文件所在位置"), traceback.format_exc())
 
@@ -132,7 +127,7 @@ class ModManager(QWidget, Ui_ModManager):
             if not Mod.is_mod(path):
                 continue
             mod = Mod(path)
-            if keyword not in mod.name or keyword not in os.path.basename(mod.path):
+            if keyword not in mod.name and keyword not in os.path.basename(mod.path):
                 continue
             viewer = ModViewer(mod)
             item = QListWidgetItem()

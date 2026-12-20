@@ -41,8 +41,7 @@ except:
 dialog.setValue(dialog.maximum())
 
 try:
-    # TODO 跨平台(包括其它地方)
-    subprocess.run(["start", path], shell=True)
+    subprocess.Popen([path], start_new_session=True)
 except:
     w = QErrorMessage()
     w.resize(500, 309)

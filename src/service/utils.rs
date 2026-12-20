@@ -13,7 +13,10 @@ use std::{
     net::{Ipv4Addr, SocketAddr, SocketAddrV4},
     process::{Command, id},
 };
-use ureq::{Agent, tls::TlsConfig};
+use ureq::{
+    Agent,
+    tls::{RootCerts, TlsConfig},
+};
 
 #[derive(Deserialize, Serialize)]
 pub struct AssetInfo {
@@ -55,8 +58,11 @@ pub fn utils_service() {
             ServiceCommand { sub_command } => match sub_command {
                 SubCommand::CheckUpdate => {
                     let agent: Agent = Agent::config_builder()
-                        //TODO 不禁止验证
-                        .tls_config(TlsConfig::builder().disable_verification(true).build())
+                        .tls_config(
+                            TlsConfig::builder()
+                                .root_certs(RootCerts::PlatformVerifier)
+                                .build(),
+                        )
                         .build()
                         .into();
                     let mut response = agent
