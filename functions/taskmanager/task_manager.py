@@ -1,9 +1,10 @@
 import qtawesome as qta
-from PyQt6.QtCore import QTimer
+from PyQt6.QtCore import Qt, QTimer, pyqtSlot
+from PyQt6.QtGui import QColor
 from PyQt6.QtWidgets import QTreeWidgetItem, QWidget
 from ui_task_manager import Ui_TaskManager
 
-from fmcllib.task import getall_task
+from fmcllib.task import cancel_task, getall_task, remove_task
 
 
 class TaskManager(QWidget, Ui_TaskManager):
@@ -36,10 +37,15 @@ class TaskManager(QWidget, Ui_TaskManager):
                     task["name"],
                     str(task["progress"]),
                     task["current_work"],
+                    "" if task["error"] == None else task["error"][0],
                 ]
             ):
                 item.setText(i, v)
                 item.setToolTip(i, v)
+                if task["error"] != None:
+                    item.setForeground(i, QColor("#c42b1c"))
+                else:
+                    item.setData(i, Qt.ItemDataRole.ForegroundRole, None)
         # 父任务的id一定比子任务的id大
         # 先移除子任务在移除父任务
         for task_id in reversed(sorted(self.task_items)):
@@ -51,3 +57,23 @@ class TaskManager(QWidget, Ui_TaskManager):
                     self.task_view.takeTopLevelItem(
                         self.task_view.indexOfTopLevelItem(item)
                     )
+
+    @pyqtSlot()
+    def on_task_view_itemSelectionChanged(self):
+        self.remove_err_task_button.setEnabled(len(self.task_view.selectedItems()) > 0)
+        self.cancel_task_button.setEnabled(len(self.task_view.selectedItems()) > 0)
+
+    @pyqtSlot(bool)
+    def on_remove_err_task_button_clicked(self, _):
+        items = self.task_view.selectedItems()
+        for task_id, item in self.task_items.items():
+            # 不等于None说明是错误任务
+            if item in items and item.data(0, Qt.ItemDataRole.ForegroundRole) != None:
+                remove_task(task_id)
+
+    @pyqtSlot(bool)
+    def on_cancel_task_button_clicked(self, _):
+        items = self.task_view.selectedItems()
+        for task_id, item in self.task_items.items():
+            if item in items:
+                cancel_task(task_id)

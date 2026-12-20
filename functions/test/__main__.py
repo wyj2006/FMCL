@@ -28,6 +28,18 @@ class Test(QWidget):
         )
         self.layout().addWidget(self.test_parent_task_button)
 
+        self.test_error_task_button = PushButton(self.tr("错误任务"))
+        self.test_error_task_button.clicked.connect(
+            lambda: threading.Thread(target=self.error_task, daemon=True).start()
+        )
+        self.layout().addWidget(self.test_error_task_button)
+
+        self.test_cancel_task_button = PushButton(self.tr("任务取消"))
+        self.test_cancel_task_button.clicked.connect(
+            lambda: threading.Thread(target=self.cancel_task, daemon=True).start()
+        )
+        self.layout().addWidget(self.test_cancel_task_button)
+
     def single_task(self, parent=0, n=10000):
         with Task("Single", parent) as task_id:
             for i in range(n):
@@ -38,6 +50,19 @@ class Test(QWidget):
             self.single_task(parent_task, 50000)
             modify_task(parent_task, ATTR_CURRENT_WORK, "waiting")
             time.sleep(5)
+
+    def error_task(self):
+        with Task("Error"):
+            time.sleep(2)
+            raise Exception("Test")
+
+    def cancel_task(self):
+        with Task("ToCancel") as task_id:
+            i = 0
+            while True:
+                modify_task(task_id, ATTR_PROGRESS, i)
+                i += 1
+                time.sleep(0.5)
 
 
 app = Application(sys.argv)

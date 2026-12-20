@@ -14,10 +14,43 @@
    <string>任务管理器</string>
   </property>
   <layout class="QGridLayout" name="gridLayout">
-   <item row="0" column="0">
+   <item row="1" column="0">
+    <spacer name="horizontalSpacer">
+     <property name="orientation">
+      <enum>Qt::Orientation::Horizontal</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>40</width>
+       <height>20</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+   <item row="1" column="2">
+    <widget class="PushButton" name="remove_err_task_button">
+     <property name="enabled">
+      <bool>false</bool>
+     </property>
+     <property name="text">
+      <string>移除出错任务</string>
+     </property>
+    </widget>
+   </item>
+   <item row="1" column="3">
+    <widget class="PushButton" name="cancel_task_button">
+     <property name="enabled">
+      <bool>false</bool>
+     </property>
+     <property name="text">
+      <string>取消任务</string>
+     </property>
+    </widget>
+   </item>
+   <item row="0" column="0" colspan="4">
     <widget class="TreeWidget" name="task_view">
      <property name="columnCount">
-      <number>4</number>
+      <number>5</number>
      </property>
      <column>
       <property name="text">
@@ -39,6 +72,11 @@
        <string>当前工作</string>
       </property>
      </column>
+     <column>
+      <property name="text">
+       <string>错误</string>
+      </property>
+     </column>
     </widget>
    </item>
   </layout>
@@ -47,6 +85,11 @@
   <customwidget>
    <class>TreeWidget</class>
    <extends>QTreeWidget</extends>
+   <header>qfluentwidgets</header>
+  </customwidget>
+  <customwidget>
+   <class>PushButton</class>
+   <extends>QPushButton</extends>
    <header>qfluentwidgets</header>
   </customwidget>
  </customwidgets>

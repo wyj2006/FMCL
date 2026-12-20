@@ -44,12 +44,25 @@ enum SubCommand {
 
 #[derive(Subcommand)]
 enum Attribute {
-    Name { value: String },
-    Progress { value: f64 },
-    CurrentWork { value: String },
+    Name {
+        value: String,
+    },
+    Progress {
+        value: f64,
+    },
+    CurrentWork {
+        value: String,
+    },
+    Error {
+        value: String,
+        traceback: String,
+    },
+    Cancel {
+        #[arg(action = clap::ArgAction::Set, value_parser = clap::value_parser!(bool))]
+        value: bool,
+    },
 }
-//TODO 支持取消
-//TODO 任务产生错误不自动移除, 需要用户手动移除
+
 pub fn task_service() {
     service_template(
         "task".to_string(),
@@ -128,12 +141,25 @@ pub fn task_service() {
                         attribute: sub_command,
                     } => {
                         if let Some(tcb) = tasks.get_mut(&id) {
-                            match sub_command {
-                                Attribute::Name { value } => tcb.name = value,
-                                Attribute::Progress { value } => tcb.progress = value,
-                                Attribute::CurrentWork { value } => tcb.current_work = value,
+                            if tcb.cancelled
+                                && matches!(
+                                    sub_command,
+                                    Attribute::Progress { .. } | Attribute::CurrentWork { .. }
+                                )
+                            {
+                                Err(anyhow!("cancelled"))
+                            } else {
+                                match sub_command {
+                                    Attribute::Name { value } => tcb.name = value,
+                                    Attribute::Progress { value } => tcb.progress = value,
+                                    Attribute::CurrentWork { value } => tcb.current_work = value,
+                                    Attribute::Error { value, traceback } => {
+                                        tcb.error = Some((value, traceback))
+                                    }
+                                    Attribute::Cancel { value } => tcb.cancelled = value,
+                                }
+                                Ok(Some(json!({})))
                             }
-                            Ok(Some(json!({})))
                         } else {
                             Err(anyhow!("{id} does not exist"))
                         }

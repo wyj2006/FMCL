@@ -31,42 +31,42 @@
 </context><context>
     <name>InfoViewer</name>
     <message>
-        <location filename="..\overviewer\overviewer.py" line="25" />
+        <location filename="..\overviewer\overviewer.py" line="26" />
         <source>重命名</source>
         <translation>Rename</translation>
     </message>
     <message>
-        <location filename="..\overviewer\overviewer.py" line="29" />
+        <location filename="..\overviewer\overviewer.py" line="30" />
         <source>更改图标</source>
         <translation>Change Icon</translation>
     </message>
     <message>
-        <location filename="..\overviewer\overviewer.py" line="34" />
+        <location filename="..\overviewer\overviewer.py" line="35" />
         <source>原版</source>
         <translation>Original</translation>
     </message>
     <message>
-        <location filename="..\overviewer\overviewer.py" line="35" />
+        <location filename="..\overviewer\overviewer.py" line="36" />
         <source>Fabric</source>
         <translation>Fabric</translation>
     </message>
     <message>
-        <location filename="..\overviewer\overviewer.py" line="36" />
+        <location filename="..\overviewer\overviewer.py" line="37" />
         <source>Forge</source>
         <translation>Forge</translation>
     </message>
     <message>
-        <location filename="..\overviewer\overviewer.py" line="55" />
+        <location filename="..\overviewer\overviewer.py" line="56" />
         <source>输入</source>
         <translation>Input</translation>
     </message>
     <message>
-        <location filename="..\overviewer\overviewer.py" line="55" />
+        <location filename="..\overviewer\overviewer.py" line="56" />
         <source>新名称</source>
         <translation>New name</translation>
     </message>
     <message>
-        <location filename="..\overviewer\overviewer.py" line="62" />
+        <location filename="..\overviewer\overviewer.py" line="63" />
         <source>无法重命名</source>
         <translation>Cannot rename</translation>
     </message>
@@ -121,12 +121,12 @@
     <name>ModManager</name>
     <message>
         <location filename="..\modmanager\mod_manager.ui" line="0" />
-        <location filename="..\modmanager\mod_manager.py" line="172" />
+        <location filename="..\modmanager\mod_manager.py" line="167" />
         <source>删除</source>
         <translation>Delete</translation>
     </message>
     <message>
-        <location filename="..\modmanager\mod_manager.py" line="172" />
+        <location filename="..\modmanager\mod_manager.py" line="167" />
         <source>确认删除?</source>
         <translation>Confirm deletion?</translation>
     </message>
@@ -163,54 +163,49 @@
 </context><context>
     <name>ModViewer</name>
     <message>
-        <location filename="..\modmanager\mod_manager.py" line="82" />
-        <source>暂不支持该系统</source>
-        <translation>The system is currently not supported</translation>
-    </message>
-    <message>
-        <location filename="..\modmanager\mod_manager.py" line="84" />
+        <location filename="..\modmanager\mod_manager.py" line="79" />
         <source>无法打开文件所在位置</source>
         <translation>Cannot open the file's location</translation>
     </message>
 </context><context>
     <name>Overviewer</name>
     <message>
-        <location filename="..\overviewer\overviewer.py" line="80" />
+        <location filename="..\overviewer\overviewer.py" line="81" />
         <source>浏览</source>
         <translation>Browser</translation>
     </message>
     <message>
-        <location filename="..\overviewer\overviewer.py" line="82" />
+        <location filename="..\overviewer\overviewer.py" line="83" />
         <source>游戏文件夹</source>
         <translation>Game Directory</translation>
     </message>
     <message>
-        <location filename="..\overviewer\overviewer.py" line="83" />
+        <location filename="..\overviewer\overviewer.py" line="84" />
         <source>设置文件</source>
         <translation>Setting File</translation>
     </message>
     <message>
-        <location filename="..\overviewer\overviewer.py" line="84" />
+        <location filename="..\overviewer\overviewer.py" line="85" />
         <source>游戏时长记录文件</source>
         <translation>Time Record File</translation>
     </message>
     <message>
-        <location filename="..\overviewer\overviewer.py" line="86" />
+        <location filename="..\overviewer\overviewer.py" line="87" />
         <source>模组文件夹</source>
         <translation>Mods Path</translation>
     </message>
     <message>
-        <location filename="..\overviewer\overviewer.py" line="93" />
+        <location filename="..\overviewer\overviewer.py" line="94" />
         <source>打开</source>
         <translation>Open</translation>
     </message>
     <message>
-        <location filename="..\overviewer\overviewer.py" line="122" />
+        <location filename="..\overviewer\overviewer.py" line="119" />
         <source>{day}天{hour}小时{minute}分{second}秒</source>
         <translation>{day}d {hour}h {minute}m {second}s</translation>
     </message>
     <message>
-        <location filename="..\overviewer\overviewer.py" line="132" />
+        <location filename="..\overviewer\overviewer.py" line="129" />
         <source>一共运行了{count}次, 总时长: {day}天{hour}小时{minute}分{second}秒</source>
         <translation>Ran a total of {count} time(s), Total duration: {day}d {hour}h {minute}m {second}s</translation>
     </message>

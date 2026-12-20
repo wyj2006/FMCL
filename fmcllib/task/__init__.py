@@ -3,6 +3,7 @@ from .common import (
     ATTR_NAME,
     ATTR_PROGRESS,
     Task,
+    cancel_task,
     create_task,
     get_task,
     getall_task,
