@@ -2,7 +2,7 @@ import json
 import traceback
 
 from PyQt6.Qsci import QsciLexerJSON, QsciScintilla
-from PyQt6.QtCore import QEvent, pyqtSignal
+from PyQt6.QtCore import QEvent, Qt, pyqtSignal
 from qfluentwidgets import FluentIcon, TransparentToolButton
 
 from fmcllib import show_qerrormessage
@@ -28,22 +28,18 @@ class JsonEditor(QsciScintilla):
         self.save_button.setToolTip(self.tr("保存"))
         self.save_button.clicked.connect(self.save)
 
-        self.titlebar_widgets = [
-            {
-                "index": 0,
-                "widget": self.save_button,
-                "alignment": "AlignRight",
-            }
-        ]
-
     def event(self, event: QEvent):
         match event.type():
             case QEvent.Type.Show:
-                window = self.window()
-                if not isinstance(window, Window):
-                    return super().event(event)
-                self.save_button.setFixedHeight(window.titleBar.height())
-                self.save_button.setFixedWidth(window.titleBar.closeBtn.width())
+                try:
+                    window: Window = self.window()
+                    self.save_button.setFixedHeight(window.titleBar.height())
+                    self.save_button.setFixedWidth(window.titleBar.closeBtn.width())
+                    window.titleBar.hBoxLayout.insertWidget(
+                        1, self.save_button, 0, Qt.AlignmentFlag.AlignRight
+                    )
+                except RuntimeError, AttributeError:
+                    pass
         return super().event(event)
 
     def save(self):

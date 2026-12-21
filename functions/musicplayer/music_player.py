@@ -116,18 +116,18 @@ class MusicPlayer(QWidget, Ui_MusicPlayer):
     def event(self, a0: QEvent):
         match a0.type():
             case QEvent.Type.Show:
-                window = self.window()
-                if not isinstance(window, Window):
-                    return super().event(a0)
-                self.refresh_button.setFixedHeight(window.titleBar.height())
-                self.refresh_button.setFixedWidth(window.titleBar.closeBtn.width())
-                window.titleBar.hBoxLayout.insertWidget(
-                    1, self.refresh_button, 0, Qt.AlignmentFlag.AlignRight
-                )
+                try:
+                    window: Window = self.window()
+                    self.refresh_button.setFixedHeight(window.titleBar.height())
+                    self.refresh_button.setFixedWidth(window.titleBar.closeBtn.width())
+                    window.titleBar.hBoxLayout.insertWidget(
+                        1, self.refresh_button, 0, Qt.AlignmentFlag.AlignRight
+                    )
 
-                self.setting_button.setFixedSize(self.refresh_button.size())
-                window.titleBar.hBoxLayout.insertWidget(
-                    1, self.setting_button, 0, Qt.AlignmentFlag.AlignRight
-                )
-        return super().event(a0)
+                    self.setting_button.setFixedSize(self.refresh_button.size())
+                    window.titleBar.hBoxLayout.insertWidget(
+                        1, self.setting_button, 0, Qt.AlignmentFlag.AlignRight
+                    )
+                except RuntimeError, AttributeError:
+                    pass
         return super().event(a0)

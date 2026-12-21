@@ -315,14 +315,17 @@ class SettingEditor(QWidget, Ui_SettingEditor):
     def event(self, e: QEvent):
         match e.type():
             case QEvent.Type.Show:
-                window = self.window()
-                if not isinstance(window, Window):
-                    return super().event(e)
-                self.editinjson_button.setFixedHeight(window.titleBar.height())
-                self.editinjson_button.setFixedWidth(window.titleBar.closeBtn.width())
-                window.titleBar.hBoxLayout.insertWidget(
-                    1, self.editinjson_button, 0, Qt.AlignmentFlag.AlignRight
-                )
+                try:
+                    window: Window = self.window()
+                    self.editinjson_button.setFixedHeight(window.titleBar.height())
+                    self.editinjson_button.setFixedWidth(
+                        window.titleBar.closeBtn.width()
+                    )
+                    window.titleBar.hBoxLayout.insertWidget(
+                        1, self.editinjson_button, 0, Qt.AlignmentFlag.AlignRight
+                    )
+                except RuntimeError, AttributeError:
+                    pass
             case QEvent.Type.Close | QEvent.Type.DeferredDelete:
                 # 确保MirrorCard能正常释放
                 for i in self.key_widgets.values():

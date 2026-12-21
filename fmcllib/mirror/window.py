@@ -10,7 +10,6 @@ from .common import event_to_command, handle_command
 from .widget import WidgetMirror, WidgetSource
 
 
-# TODO 即使嵌入也能调整标题栏控件
 class WindowSource(WidgetSource):
     KIND = "window"
 
@@ -21,8 +20,8 @@ class WindowSource(WidgetSource):
                     f"{event_to_command(QEvent(QEvent.Type.WindowTitleChange),self.parent())}\0".encode()
                 )
             case ("embed",) if not self.embeded:
-                window: Window = self.parent().window()
-                if isinstance(window, Window):
+                try:
+                    window: Window = self.parent().window()
                     self.titlebar = window.titleBar
                     self.titlebar.window().removeEventFilter(self.titlebar)
                     self.titlebar.setParent(None)  # 避免Window将上面的widget移除
@@ -34,7 +33,6 @@ class WindowSource(WidgetSource):
                     ):
                         self.titlebar.hBoxLayout.removeWidget(widget)
                         widget.setParent(None)  # 避免对后续的计算产生影响
-                        widget.deleteLater()
 
                     # 转移这些行为
                     self.titlebar.mouseDoubleClickEvent = lambda e: self.socket.write(
@@ -51,6 +49,11 @@ class WindowSource(WidgetSource):
                     self.socket.write(
                         f"titlebar mirror {self.titlebar_source.name}\0".encode()
                     )
+
+                    # 使得这个titleBar仍然能被self.parent()访问
+                    self.parent().titleBar = window.titleBar
+                except RuntimeError, AttributeError:
+                    pass
             case (
                 "titlebar",
                 "action",
@@ -97,9 +100,10 @@ class WindowMirror(WidgetMirror):
                 self.titlebar = WidgetMirror(name)
                 self.titlebarChanged.emit()
             case ("titlebar", "event", *event):
-                window = self.window()
-                if isinstance(window, Window):
-                    handle_command(window.titleBar, " ".join(event))
+                try:
+                    handle_command(self.window().titleBar, " ".join(event))
+                except RuntimeError, AttributeError:
+                    pass
         return super()._handleRecvData(args)
 
     def detach(self, follow_commands=None):

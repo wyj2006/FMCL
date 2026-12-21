@@ -87,30 +87,31 @@ class Explorer(QStackedWidget, Subscriber):
     def event(self, e: QEvent):
         match e.type():
             case QEvent.Type.Show:
-                window = self.window()
-                if not isinstance(window, Window):
-                    return super().event(e)
-                window.titleBar.hBoxLayout.takeAt(0)
-                # 调整start在window中的位置, 防止展开时位置出错
-                self.start.navigation_interface.pos = lambda: QPoint(
-                    0, window.titleBar.height()
-                )
-                self.start_button.setFixedHeight(window.titleBar.height())
-                self.start_button.setFixedWidth(window.titleBar.closeBtn.width())
-                window.titleBar.hBoxLayout.insertWidget(0, self.start_button)
+                try:
+                    window: Window = self.window()
+                    window.titleBar.hBoxLayout.takeAt(0)
+                    # 调整start在window中的位置, 防止展开时位置出错
+                    self.start.navigation_interface.pos = lambda: QPoint(
+                        0, window.titleBar.height()
+                    )
+                    self.start_button.setFixedHeight(window.titleBar.height())
+                    self.start_button.setFixedWidth(window.titleBar.closeBtn.width())
+                    window.titleBar.hBoxLayout.insertWidget(0, self.start_button)
 
-                self.task_bar.setFixedHeight(window.titleBar.height())
-                window.titleBar.hBoxLayout.insertWidget(1, self.splitter, 1)
+                    self.task_bar.setFixedHeight(window.titleBar.height())
+                    window.titleBar.hBoxLayout.insertWidget(1, self.splitter, 1)
 
-                self.desktop_button.setFixedSize(window.titleBar.closeBtn.size())
-                window.titleBar.hBoxLayout.insertWidget(
-                    2, self.desktop_button, 0, Qt.AlignmentFlag.AlignRight
-                )
+                    self.desktop_button.setFixedSize(window.titleBar.closeBtn.size())
+                    window.titleBar.hBoxLayout.insertWidget(
+                        2, self.desktop_button, 0, Qt.AlignmentFlag.AlignRight
+                    )
 
-                self.task_button.setFixedSize(window.titleBar.closeBtn.size())
-                window.titleBar.hBoxLayout.insertWidget(
-                    3, self.task_button, 0, Qt.AlignmentFlag.AlignRight
-                )
+                    self.task_button.setFixedSize(window.titleBar.closeBtn.size())
+                    window.titleBar.hBoxLayout.insertWidget(
+                        3, self.task_button, 0, Qt.AlignmentFlag.AlignRight
+                    )
+                except RuntimeError, AttributeError:
+                    pass
         return super().event(e)
 
     def showStart(self):
@@ -147,9 +148,6 @@ class Explorer(QStackedWidget, Subscriber):
         self.updateTitleBar(getattr(self.currentWidget(), "titlebar", None))
 
     def updateTitleBar(self, titlebar: QWidget):
-        window = self.window()
-        if not isinstance(window, Window):
-            return
         while self.titlebar_layout.count() > 0:
             item = self.titlebar_layout.takeAt(0)
             if item.widget() != None:
@@ -158,18 +156,14 @@ class Explorer(QStackedWidget, Subscriber):
             self.titlebar_layout.addWidget(titlebar)
         if self.titlebar_layout.count() > 0:
             self.splitter.setSizes([800, 200])
-            self.splitter.setStyleSheet(
-                """QSplitter::handle{
+            self.splitter.setStyleSheet("""QSplitter::handle{
                     background-color:rgb(235,235,235);
-                }"""
-            )
+                }""")
         else:
             self.splitter.setSizes([4, 0])
-            self.splitter.setStyleSheet(
-                """QSplitter::handle{
+            self.splitter.setStyleSheet("""QSplitter::handle{
                     background-color:rgba(255,255,255,0);
-                }"""
-            )
+                }""")
 
     def addWidget(self, window_mirror: Union[WindowMirror, QWidget]):
         # 使用widgetAdded信号会因为比currentChanged信号后发出产生错误
