@@ -45,7 +45,7 @@ def safe_function(lock: threading.Lock):
 
     def wrapper[T, **P](func: Callable[P, T]):
         @wraps(func)
-        def inner(*args, **kwargs) -> T:
+        def inner(*args: P.args, **kwargs: P.kwargs) -> T:
             lock.acquire()
             try:
                 ret = func(*args, **kwargs)

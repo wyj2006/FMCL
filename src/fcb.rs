@@ -28,10 +28,13 @@ impl From<&str> for VPath {
     fn from(path: &str) -> VPath {
         let mut buf = vec![];
         for name in path.replace("\\", "/").split("/") {
-            if name == "" {
-                continue;
+            match name {
+                "" | "." => {}
+                ".." => {
+                    buf.pop();
+                }
+                _ => buf.push(name.to_string()),
             }
-            buf.push(name.to_string());
         }
         VPath(buf)
     }

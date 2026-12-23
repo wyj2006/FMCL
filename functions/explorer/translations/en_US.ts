@@ -68,12 +68,12 @@
         <translation>Open Task Manager</translation>
     </message>
     <message>
-        <location filename="..\explorer.py" line="254" />
+        <location filename="..\explorer.py" line="248" />
         <source>分离</source>
         <translation>Detach</translation>
     </message>
     <message>
-        <location filename="..\explorer.py" line="263" />
+        <location filename="..\explorer.py" line="257" />
         <source>关闭</source>
         <translation>Close</translation>
     </message>

@@ -144,4 +144,3 @@ class Mod:
     @property
     def is_disabled(self):
         return os.path.splitext(self.path)[1] == ".disabled"
-        return os.path.splitext(self.path)[1] == ".disabled"

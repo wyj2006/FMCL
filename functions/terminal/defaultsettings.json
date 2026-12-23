@@ -1,0 +1,11 @@
+{
+    "terminal": {
+        "display_name": "终端",
+        "translation_context": "Terminal"
+    },
+    "terminal.show_prompt_native_paths": {
+        "default_value": false,
+        "display_name": "显示提示词的本地路径",
+        "translation_context": "Terminal"
+    }
+}

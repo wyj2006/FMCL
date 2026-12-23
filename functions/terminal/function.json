@@ -1,0 +1,12 @@
+{
+    "type": "executable",
+    "display_name": "终端",
+    "translation_context": "Terminal",
+    "icon": {
+        "type": "QtAwesome",
+        "value": "msc.terminal"
+    },
+    "command": {
+        "template": "python"
+    }
+}

@@ -95,25 +95,28 @@ class WidgetMirror(Mirror, QWidget):
         self.socket.write(b"embed\0")
 
     def detach(self, follow_commands=None):
-        if follow_commands == None:
-            follow_commands = []
+        try:
+            if follow_commands == None:
+                follow_commands = []
 
-        size = self.size()
-        follow_commands.insert(0, f"resize {size.width()} {size.height()}")
+            size = self.size()
+            follow_commands.insert(0, f"resize {size.width()} {size.height()}")
 
-        if self.detached:  # 不重复分离
-            return
-        self.detached = True
+            if self.detached:  # 不重复分离
+                return
+            self.detached = True
 
-        self.socket.write(
-            f"detach {base64.b64encode('\0'.join(follow_commands).encode()).decode()}\0".encode()
-        )
+            self.socket.write(
+                f"detach {base64.b64encode('\0'.join(follow_commands).encode()).decode()}\0".encode()
+            )
 
-        if self.target_widget != None:
-            self.target_widget.deleteLater()
-        if self.target_window != None:
-            self.target_window.deleteLater()
-        self.target_widget = self.target_window = None
+            if self.target_widget != None:
+                self.target_widget.deleteLater()
+            if self.target_window != None:
+                self.target_window.deleteLater()
+            self.target_widget = self.target_window = None
+        except RuntimeError:
+            pass
 
     def event(self, event):
         match event.type():

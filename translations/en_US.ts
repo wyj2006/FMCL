@@ -114,7 +114,7 @@
 </context><context>
     <name>WindowMirror</name>
     <message>
-        <location filename="..\fmcllib\mirror\window.py" line="140" />
+        <location filename="..\fmcllib\mirror\window.py" line="144" />
         <source>嵌入</source>
         <translation>Embed</translation>
     </message>

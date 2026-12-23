@@ -65,7 +65,7 @@
         <translation>Save</translation>
     </message>
     <message>
-        <location filename="..\json_editor.py" line="57" />
+        <location filename="..\json_editor.py" line="53" />
         <source>无法保存Json: </source>
         <translation>Cannot save Json: </translation>
     </message>

@@ -35,7 +35,7 @@ class ModrinthVersion(QWidget, Ui_ModrinthVersion):
         self.dependentGot.connect(self.addDependence)
 
         if not version_info["dependencies"]:
-            self.dep_group.hide()
+            self.depend_group.hide()
         for dependence in version_info["dependencies"]:
             threading.Thread(
                 target=lambda dependence=dependence: self.dependentGot.emit(

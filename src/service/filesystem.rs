@@ -62,10 +62,6 @@ enum SubCommand {
 }
 
 pub fn load_child(root: &mut FCB, fcb: &mut FCB, name: &str) -> Result<()> {
-    if let Some(_) = fcb.find(name) {
-        return Ok(());
-    }
-
     let mut paths = BTreeSet::new();
 
     for native_path in &collect_native_paths(root, fcb)? {
@@ -102,6 +98,8 @@ pub fn load_child(root: &mut FCB, fcb: &mut FCB, name: &str) -> Result<()> {
                 Ok(())
             }
         }
+    } else if let Some(_) = fcb.find(name) {
+        Ok(()) //存在name但是它不对应任何真实的文件或文件夹
     } else {
         Err(anyhow!("'{}' not found", child_path.to_string()))
     }
@@ -111,9 +109,6 @@ pub fn get_fcb<'a, 'b>(root: &'a mut FCB, path: &'b str) -> Result<&'a mut FCB> 
     //所有的FCB都引用于fcb_root, 而fcb_root本身就是带锁的
     let mut cur = unsafe { &mut *(root as *mut FCB) };
     'outer: for name in &VPath::from(path).0 {
-        if name == "" {
-            continue;
-        }
         match load_child(root, cur, name) {
             Ok(_) => {
                 cur = cur.find(name).unwrap();
@@ -142,9 +137,6 @@ pub fn get_or_create_fcb<'a, 'b>(root: &'a mut FCB, path: &'b str) -> Result<&'a
     //所有的FCB都引用于fcb_root, 而fcb_root本身就是带锁的
     let mut cur: &mut FCB = unsafe { &mut *(root as *mut FCB) };
     'outer: for name in &VPath::from(path).0 {
-        if name == "" {
-            continue;
-        }
         if let Err(_) = load_child(root, cur, name) {
             for mount_path in &cur.mount_paths {
                 match get_or_create_fcb(
